@@ -1,0 +1,29 @@
+/* ============================================================
+   APP.CSS — layout general de la landing page
+   ============================================================
+
+   Objetivo (por implementar):
+
+   :host / .content
+     - Display: flex o grid de 2 columnas.
+     - Columna izquierda fija (~64-80px) reservada para la
+       barra lateral punteada (<app-dot-navigation>), que
+       queda `position: fixed` verticalmente centrada.
+     - Columna principal con margen-izquierdo para no quedar
+       tapada por los dots.
+
+   Scroll suave:
+     - html { scroll-behavior: smooth; } para que al hacer
+       clic en un dot la página se desplace a la sección.
+
+   Puntos de corte (breakpoints) del diseño:
+     - >= 768px → se ve la barra lateral punteada.
+     - <  768px → se oculta la barra y se muestra
+                  <app-mobile-menu> (botón flotante).
+                  El contenido pasa a ancho completo (padding
+                  lateral reducido).
+
+   Variables de color/tipografía:
+     - Definirlas en src/styles.css (variables CSS globales)
+       para que todas las secciones las compartan.
+   ============================================================ */

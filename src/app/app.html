@@ -1,0 +1,34 @@
+<!--
+  ============================================================
+  APP.HTML — esqueleto de la landing page
+  ============================================================
+  Estructura de 6 secciones (nunca más de 7 para que el
+  dot navigation siga siendo minimalista):
+
+    01. Inicio        → <app-hero>
+    02. Proyectos     → <app-projects>
+    03. Stack & Setup → <app-stack>
+    04. Trayectoria   → <app-trajectory>
+    05. Más allá...   → <app-about>
+    06. Contacto      → <app-contact>
+
+  Cada sección lleva su `id`: es el "ancla" que usa el
+  IntersectionObserver del scroll-spy para saber en cuál
+  estás y encender su punto en la barra lateral.
+-->
+
+<!-- Barra lateral punteada (visible en pantallas >= 768px) -->
+<app-dot-navigation />
+
+<!-- Menú móvil flotante (solo < 768px) -->
+<app-mobile-menu />
+
+<!-- Contenido de la página -->
+<main class="content">
+	<app-hero id="hero" />
+	<app-projects id="projects" />
+	<app-stack id="stack" />
+	<app-trajectory id="trajectory" />
+	<app-about id="about" />
+	<app-contact id="contact" />
+</main>
