@@ -1,1 +1,6 @@
-<!-- TODO: markup de chips/tags de stack tecnico reutilizables -->
+<!-- Fila de chips: una etiqueta por elemento del stack. -->
+<ul class="tags" [class.muted]="variant() === 'muted'">
+	@for (tag of tags(); track tag) {
+		<li class="tag">{{ tag }}</li>
+	}
+</ul>

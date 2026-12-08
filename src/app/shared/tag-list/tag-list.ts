@@ -9,17 +9,19 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
  *      [ Angular ] [ TypeScript ] [ Node.js ]
  *
  *  Lo usan:
- *  - sections/projects → stack de cada tarjeta.
- *  - sections/stack    → los grupos de tecnologías.
+ *  - sections/projects → stack de cada tarjeta (ya conectado).
+ *  - sections/stack    → los grupos de tecnologías (pendiente).
  *
- *  API propuesta (inputs):
- *    - tags: string[]            (ej: ['Angular', 'RxJS'])
- *    - variant?: 'default' | 'muted'  (para diferenciar
- *      "tecnología principal" de "herramienta secundaria")
+ *  API (inputs con señales):
+ *    - tags    : string[]            (obligatorio)
+ *                ej: ['Angular', 'RxJS']
+ *    - variant?: 'default' | 'muted' (opcional)
+ *                'default' → tecnología principal (ámbar)
+ *                'muted'   → herramienta secundaria (tierra)
  *
  *  TODO:
- *  [ ] Declarar inputs con input.required / input().
- *  [ ] Estilos de chip en tag-list.css (bordes, tamaños).
+ *  [ ] Conectarlo en sections/stack cuando se implemente.
+ *  [ ] (Opcional) iconos por tecnología.
  */
 @Component({
   selector: 'app-tag-list',
@@ -29,5 +31,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TagList {
-  // TODO: inputs tags y variant (señales input)
+  /** Etiquetas a mostrar. (Público: se enlaza desde el componente padre.) */
+  readonly tags = input.required<readonly string[]>();
+
+  /** Variante visual (principal vs. secundaria). */
+  readonly variant = input<'default' | 'muted'>('default');
 }

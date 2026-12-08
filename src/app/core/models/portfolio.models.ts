@@ -41,12 +41,34 @@ export interface HeroContent {
 
 /* ---------- 02. Proyectos ---------- */
 
+/**
+ * Categoría de un proyecto = una de las 3 pestañas del recuadro
+ * (Frontend / FullStack / Backend). El recuadro filtra la lista
+ * de proyectos por este campo.
+ */
+export type ProjectCategory = 'Frontend' | 'FullStack' | 'Backend';
+
+/**
+ * Un repositorio del proyecto. Un proyecto puede tener VARIOS
+ * (típico en FullStack: uno de frontend y otro de backend),
+ * por eso `repos` es una lista y no un solo enlace.
+ */
+export interface ProjectRepo {
+  /** Nombre visible del repo: 'frontend', 'backend', 'api', 'docs'... */
+  title: string;
+  /** Enlace al repositorio. */
+  link: string;
+}
+
 export interface Project {
   name: string;
   /** Problema que resuelve (beneficio, no descripción técnica). */
   problem: string;
+  /** En qué pestaña del recuadro aparece. */
+  category: ProjectCategory;
   stack: string[];
-  repoUrl: string;
+  /** 1..n repositorios (FullStack suele tener 2). */
+  repos: ProjectRepo[];
   demoUrl?: string; // opcional: si no hay demo, se omite
   featured?: boolean; // tarjeta destacada (mayor ancho)
 }

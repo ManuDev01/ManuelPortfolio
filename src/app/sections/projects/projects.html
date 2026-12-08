@@ -1,1 +1,57 @@
-<!-- TODO: markup de seccion 02 - Proyectos (Featured Work) -->
+<!--
+  02. PROYECTOS — recuadro con 3 pestañas.
+
+  Estructura:
+    .tabs    → los 3 botones (Frontend / FullStack / Backend)
+    .grid    → las tarjetas filtradas por la pestaña activa
+
+  role="tablist" / "tab" / "tabpanel" le dicen a los lectores
+  de pantalla que esto es un grupo de pestañas conmutable.
+-->
+
+<section class="recuadro">
+	<!-- ---------- Pestañas ---------- -->
+	<div class="tabs" role="tablist" aria-label="Categorías de proyectos">
+		@for (tab of tabs; track tab) {
+			<button
+				type="button"
+				role="tab"
+				class="tab"
+				[class.active]="activeTab() === tab"
+				[attr.aria-selected]="activeTab() === tab"
+				(click)="selectTab(tab)"
+			>
+				{{ tab }}
+			</button>
+		}
+	</div>
+
+	<!-- ---------- Tarjetas de la categoría activa ---------- -->
+	<div class="grid" role="tabpanel">
+		@for (project of filtered(); track project.name) {
+			<article class="card" [class.featured]="project.featured">
+				<header class="card-head">
+					<h3>{{ project.name }}</h3>
+					@if (project.demoUrl) {
+						<a class="demo" [href]="project.demoUrl" target="_blank" rel="noopener">Demo ↗</a>
+					}
+				</header>
+
+				<p class="problem">{{ project.problem }}</p>
+
+				<app-tag-list [tags]="project.stack" />
+
+				<!-- Repos: 1..n (FullStack suele tener 2: front + back) -->
+				<ul class="repos">
+					@for (repo of project.repos; track repo.link) {
+						<li>
+							<a [href]="repo.link" target="_blank" rel="noopener">{{ repo.title }} ↗</a>
+						</li>
+					}
+				</ul>
+			</article>
+		} @empty {
+			<p class="empty">Aún no hay proyectos en esta categoría.</p>
+		}
+	</div>
+</section>

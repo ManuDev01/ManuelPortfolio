@@ -1,1 +1,30 @@
-/* TODO: estilos de chips/tags de stack tecnico reutilizables */
+/* ============================================================
+   TAG LIST — chips de stack
+   Paleta: "Hufflepuff + tonos tierra" (ver src/styles.css)
+     - default → borde --borderSubtle, texto --accentAmber
+     - muted   → texto --accentEarth (tecnología secundaria)
+   ============================================================ */
+
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tag {
+	padding: 0.2rem 0.55rem;
+	border: 1px solid var(--borderSubtle);
+	border-radius: 999px;
+	color: var(--accentAmber);
+	font-size: 0.75rem;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+/* Variante apagada: herramientas secundarias / badges. */
+.tags.muted .tag {
+	color: var(--accentEarth);
+}

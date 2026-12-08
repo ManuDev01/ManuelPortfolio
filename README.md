@@ -75,7 +75,7 @@ src/app/
 │   └── mobile-menu/                ← <768px: botón flotante / menú superior
 ├── sections/
 │   ├── hero/         (01. Inicio)          nombre, rol, value prop, GitHub/LinkedIn/CV
-│   ├── projects/     (02. Proyectos)       3-4 tarjetas: problema, tags, repo, demo
+│   ├── projects/     (02. Proyectos)       recuadro con 3 pestañas (Frontend / FullStack / Backend) que filtra `category`; tarjetas con problema, tags, demo y lista de repos `[{title, link}]`
 │   ├── stack/        (03. Stack & Setup)   columnas + sub-tarjeta "Mi entorno de trabajo"
 │   ├── trajectory/   (04. Trayectoria)     timeline: exp + formación + cursos filtrados
 │   ├── about/        (05. Más allá...)      bio + estantería de libros

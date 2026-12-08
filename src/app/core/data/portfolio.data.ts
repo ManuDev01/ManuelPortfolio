@@ -36,29 +36,50 @@ export const PORTFOLIO: PortfolioData = {
     cvUrl: 'cv/tu-cv.pdf', // coloca el PDF en public/cv/
   },
 
-  /* ---------- 02. Proyectos (3 o 4) ---------- */
+  /* ---------- 02. Proyectos ----------
+     Recuadro con 3 pestañas (Frontend / FullStack / Backend):
+     el componente filtra esta lista por el campo `category`.
+     `repos` es una lista: un proyecto FullStack puede tener
+     2 repos (uno de frontend y otro de backend).            */
   projects: [
     // ⚠️ EJEMPLO — reemplaza por tus proyectos reales
     {
       name: 'proyecto-1',
       problem: 'Resuelve [problema concreto] para [a quién le sirve].',
+      category: 'FullStack',
       stack: ['Angular', 'TypeScript', 'Node.js'],
-      repoUrl: 'https://github.com/tu-usuario/proyecto-1',
+      repos: [
+        { title: 'frontend', link: 'https://github.com/tu-usuario/proyecto-1' },
+        { title: 'backend', link: 'https://github.com/tu-usuario/proyecto-1-api' },
+      ],
       demoUrl: 'https://proyecto-1.vercel.app',
       featured: true,
     },
     {
       name: 'proyecto-2',
       problem: 'Resuelve [problema concreto] para [a quién le sirve].',
-      stack: ['React', 'Python', 'PostgreSQL'],
-      repoUrl: 'https://github.com/tu-usuario/proyecto-2',
+      category: 'Frontend',
+      stack: ['React', 'TypeScript', 'CSS3'],
+      repos: [{ title: 'repo', link: 'https://github.com/tu-usuario/proyecto-2' }],
+      demoUrl: 'https://proyecto-2.vercel.app',
     },
     {
       name: 'proyecto-3',
       problem: 'Resuelve [problema concreto] para [a quién le sirve].',
+      category: 'Backend',
       stack: ['Express', 'MongoDB', 'Docker'],
-      repoUrl: 'https://github.com/tu-usuario/proyecto-3',
+      repos: [{ title: 'repo', link: 'https://github.com/tu-usuario/proyecto-3' }],
       demoUrl: 'https://proyecto-3.onrender.com',
+    },
+    {
+      name: 'proyecto-4',
+      problem: 'Resuelve [problema concreto] para [a quién le sirve].',
+      category: 'FullStack',
+      stack: ['Python', 'FastAPI', 'PostgreSQL', 'React'],
+      repos: [
+        { title: 'app', link: 'https://github.com/tu-usuario/proyecto-4' },
+        { title: 'api', link: 'https://github.com/tu-usuario/proyecto-4-api' },
+      ],
     },
   ],
 
