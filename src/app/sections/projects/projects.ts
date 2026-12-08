@@ -28,6 +28,15 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
  *  [ ] Mapear proyectos con @for + <app-tag-list>.
  *  [ ] Estados hover de la tarjeta (elevación/sombra).
  */
+
+export interface projectsItem {
+  title: string;
+  summary: string;
+  stack: string[];
+  repoUrl: string;
+  demoUrl: string;
+}
+
 @Component({
   selector: 'app-projects',
   imports: [],
@@ -35,4 +44,14 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './projects.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Projects {}
+export class Projects {
+  projects: projectsItem[] = [
+    {
+      title: '',
+      summary: '',
+      stack: ['Java', 'React'],
+      repoUrl: '',
+      demoUrl: ''
+    },
+  ];
+}

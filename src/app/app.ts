@@ -32,9 +32,10 @@ import { Contact } from './sections/contact/contact';
  *            (botón flotante / menú superior minimalista).
  *
  *  TODO (cuando se implemente):
- *  [ ] Definir los estilos de layout en app.css (grid o flex:
- *      columna fija para los dots + contenido con margin-left).
- *  [ ] Conectar el scroll-spy (ver core/services/scroll-spy.service.ts).
+ *  [x] Conectar el scroll-spy → hecho: <app-dot-navigation>
+ *      usa ScrollSpy (IntersectionObserver) + SECTIONS.
+ *  [x] Padding de .content en desktop (los puntos no tapan
+ *      el texto); falta darle estilo general al layout.
  */
 @Component({
   selector: 'app-root',

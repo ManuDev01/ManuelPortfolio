@@ -27,3 +27,12 @@
      - Definirlas en src/styles.css (variables CSS globales)
        para que todas las secciones las compartan.
    ============================================================ */
+
+/* Contenido: margen izquierdo para que los puntos fijos (y su
+   etiqueta al hacer hover) no tapen el texto en desktop.
+   En móvil la barra está oculta y no hace falta este espacio. */
+@media (min-width: 768px) {
+	.content {
+		padding-left: 4.5rem;
+	}
+}

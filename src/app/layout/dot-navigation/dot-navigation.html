@@ -1,1 +1,25 @@
-<!-- TODO: markup de barra lateral punteada (dot navigation / scroll-spy) -->
+<!--
+  DOT NAVIGATION — un botón por sección.
+
+  Cada botón:
+  - .dot       → el punto (8px en reposo, se expande si está activo)
+  - .dot-label → el nombre que aparece al hover / sección activa
+
+  El atributo aria-current le dice a los lectores de pantalla
+  cuál es la sección actual.
+-->
+<nav class="dots" aria-label="Navegación por secciones">
+	@for (section of sections; track section.id) {
+		<button
+			type="button"
+			class="dot-item"
+			[class.active]="active() === section.id"
+			[attr.aria-current]="active() === section.id ? 'true' : null"
+			[attr.aria-label]="section.num + '. ' + section.label"
+			(click)="goTo(section.id)"
+		>
+			<span class="dot"></span>
+			<span class="dot-label">{{ section.num }}. {{ section.label }}</span>
+		</button>
+	}
+</nav>

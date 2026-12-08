@@ -1,1 +1,107 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================================
+   🎨 PALETA DE COLORES GENERAL — "Hufflepuff + tonos tierra"
+   ============================================================
+   Estética: negros cálidos y amarillos/dorados, suavizados con
+   tonos tierra (ocre, ámbar quemado, crema) para evitar un
+   contraste agresivo o neón.
+
+   ┌────────────────────┬───────────────────┬───────────┬──────────────────────────────────────────────┐
+   │ Rol en UI          │ Nombre            │ Hex       │ Uso recomendado                             │
+   ├────────────────────┼───────────────────┼───────────┼──────────────────────────────────────────────┤
+   │ Fondo principal    │ Obsidian Warm     │ #110F0C   │ Fondo del body y el Hero; evita el #000000  │
+   │                    │                   │           │ puro para mantener calidez.                 │
+   │ Superficie/tarjetas│ Espresso Bark     │ #1C1712   │ Tarjetas de proyectos, bloques de código y  │
+   │                    │                   │           │ paneles secundarios.                        │
+   │ Bordes / líneas    │ Umber Soil        │ #3A2C1E   │ Divisores, bordes de tarjeta y puntos       │
+   │                    │                   │           │ inactivos de la sidebar.                    │
+   │ Acento principal   │ Hufflepuff Gold   │ #F5B700   │ Punto activo de la sidebar, CTA principal,  │
+   │                    │                   │           │ enlaces activos y detalles clave.           │
+   │ Acento secundario  │ Burnished Amber   │ #C97A16   │ Hover en botones, etiquetas de stack y      │
+   │                    │                   │           │ acentos cálidos intermedios.                │
+   │ Acento tierra      │ Earth             │ #6E4F32   │ Elementos de apoyo (badges secundarios,     │
+   │                    │                   │           │ separadores marrones).                      │
+   │ Texto principal    │ Parchment Cream   │ #F6ECC8   │ Títulos destacados o texto de alta          │
+   │                    │                   │           │ legibilidad con matiz cálido.               │
+   │ Texto base         │ —                 │ #F5EFE0   │ Texto normal sobre fondos oscuros.          │
+   │ Texto secundario   │ Sandstone Muted   │ #A89B84   │ Párrafos descriptivos, fechas y metadatos.  │
+   └────────────────────┴───────────────────┴───────────┴──────────────────────────────────────────────┘
+
+   CÓMO APLICARLOS EN EL DISEÑO:
+
+   • Barra lateral punteada (scroll-spy):
+       - Puntos inactivos → var(--borderSubtle)
+       - Hover            → var(--accentAmber)
+       - Sección activa   → var(--accentGold) + leve resplandor
+                            (box-shadow: 0 0 10px rgba(245,183,0,.45))
+
+   • Tarjetas y bloques:
+       - Fondo  → var(--bgSurface)
+       - Borde  → var(--borderSubtle)
+       - Los marrones/ocre funcionan bien para badges de
+         tecnologías secundarias o separadores, sin competir
+         con el amarillo principal.
+
+   • Contraste y lectura:
+       - Párrafos largos → var(--textSecondary) o var(--textPrimary).
+       - Reservar var(--accentGold) para focos visuales puntuales
+         y así evitar fatiga visual.
+
+   DÓNDE ESTÁ APLICADA HOY:
+   - src/styles.css (este archivo): fondo, texto y variables.
+   - layout/dot-navigation/dot-navigation.css: la sidebar.
+   A medida que se implementen secciones/tarjetas, usar estas
+   variables (no colores sueltos).
+   ============================================================ */
+
+:root {
+	/* Fondos */
+	--bgPrimary: #110f0c; /* Obsidian Warm   */
+	--bgSurface: #1c1712; /* Espresso Bark   */
+	--borderSubtle: #3a2c1e; /* Umber Soil      */
+
+	/* Acentos */
+	--accentGold: #f5b700; /* Hufflepuff Gold */
+	--accentAmber: #c97a16; /* Burnished Amber */
+	--accentEarth: #6e4f32; /* Earth           */
+
+	/* Texto */
+	--textPrimary: #f5efe0; /* base            */
+	--textSecondary: #a89b84; /* Sandstone Muted */
+	--textCream: #f6ecc8; /* Parchment Cream */
+}
+
+/* ---------- Base global ---------- */
+
+body {
+	background: var(--bgPrimary);
+	color: var(--textPrimary);
+}
+
+/* Selección de texto con la tinta cálida de la paleta. */
+::selection {
+	background: rgba(245, 183, 0, 0.35);
+	color: var(--textCream);
+}
+
+/* Scrollbar en tonos tierra (Firefox y WebKit). */
+* {
+	scrollbar-color: var(--accentEarth) var(--bgSurface);
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--bgSurface);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--accentEarth);
+	border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--accentAmber);
+}

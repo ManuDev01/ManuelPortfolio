@@ -1,43 +1,30 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, afterNextRender, inject } from '@angular/core';
+import { SECTIONS } from '../../core/data/sections';
+import { ScrollSpy } from '../../core/services/scroll-spy.service';
+import type { SectionId } from '../../core/models/portfolio.models';
 
 /**
  * ============================================================
  *  DOT NAVIGATION — barra lateral punteada (scroll-spy)
  * ============================================================
- *  La "columna vertebral" de la navegación de esta landing.
+ *  Pinta un punto por cada sección de SECTIONS y enciende el
+ *  de la sección visible, usando ScrollSpy (IntersectionObserver).
  *
- *  QUÉ HACE:
- *  Muestra un punto por cada sección (6 en total). El punto
- *  de la sección visible se "enciende" según haces scroll.
- *
- *  DISEÑO (especificación):
- *  - Puntos pequeños y discretos en reposo: 8px, opacidad baja.
+ *  COMPORTAMIENTO:
+ *  - Reposo:   punto de 8px con opacidad baja.
  *  - Hover o sección activa:
  *      · el punto se ilumina (color de acento),
- *      · se expande ligeramente (ej: 8px → 12px),
- *      · despliega el nombre de la sección a su lado
- *        ("02. Proyectos") para evitar navegación misteriosa.
- *  - Numeración 01..06 igual que en el contenido.
- *  - <768px: la barra se OCULTA por completo (no tapa el
- *    contenido); el encargado de navegar ahí es
- *    <app-mobile-menu>.
+ *      · se expande ligeramente (escala 1.5),
+ *      · despliega su etiqueta al lado ("02. Proyectos")
+ *        → evita la "navegación misteriosa".
+ *  - Clic → scroll suave a la sección (scrollIntoView).
+ *  - <768px → oculto por completo (lo navega <app-mobile-menu>).
  *
- *  IMPLEMENTACIÓN TÉCNICA (por hacer):
- *  1. No escuchar el evento `scroll` (constante y costoso).
- *     Usar la API nativa IntersectionObserver vía
- *     core/services/scroll-spy.service.ts.
- *  2. Margen recomendado: rootMargin: '-40% 0px -40% 0px'
- *     → el punto se enciende cuando la sección cruza el
- *     CENTRO de la pantalla (mitad superior e inferior).
- *  3. Cada punto es un <a href="#id"> o un <button> que
- *     dispara scrollIntoView({ behavior: 'smooth' }).
- *
- *  TODO:
- *  [ ] Pintar los 6 dots desde una lista de secciones
- *      (ideal: venir de core/data/portfolio.data.ts).
- *  [ ] Suscribirse a ScrollSpy.active y marcar el activo.
- *  [ ] Estilos en dot-navigation.css (reposo/activo/hover).
+ *  CICLO:
+ *  afterNextRender (primer render) → ScrollSpy.observe(ids)
+ *  OnDestroy                       → ScrollSpy.stop()
  */
+
 @Component({
   selector: 'app-dot-navigation',
   imports: [],
@@ -45,4 +32,26 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './dot-navigation.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DotNavigation {}
+export class DotNavigation implements OnDestroy {
+  protected readonly sections = SECTIONS;
+
+  /** Misma signal que usa el servicio: cambia → se repinta el punto activo. */
+  protected readonly active = inject(ScrollSpy).active;
+
+  private readonly spy = inject(ScrollSpy);
+
+  constructor() {
+    // Después del primer render ya existen los <section id="...">
+    // en el DOM: ahí el observer puede empezar a mirarlos.
+    afterNextRender(() => this.spy.observe(SECTIONS.map((s) => s.id)));
+  }
+
+  ngOnDestroy(): void {
+    this.spy.stop();
+  }
+
+  /** Lleva el scroll a la sección elegida (de forma suave). */
+  protected goTo(id: SectionId): void {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}

@@ -1,1 +1,8 @@
-/* TODO: estilos de seccion 01 - Inicio (Hero) */
+/* TODO: estilos de la sección (contenido real cuando exista). */
+
+/* Alto mínimo: una pantalla para que exista scroll que recorrer
+   y el scroll-spy (dots) tenga secciones que detectar. */
+:host {
+	display: block;
+	min-height: 100dvh;
+}

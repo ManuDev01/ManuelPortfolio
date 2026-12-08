@@ -1,1 +1,111 @@
-/* TODO: estilos de barra lateral punteada (dot navigation / scroll-spy) */
+/* ============================================================
+   DOT NAVIGATION — estilos de la barra lateral punteada
+   Paleta: "Hufflepuff + tonos tierra" (ver src/styles.css)
+     - Inactivo → --borderSubtle (Umber Soil)
+     - Hover    → --accentAmber  (Burnished Amber)
+     - Activo   → --accentGold   (Hufflepuff Gold) + resplandor
+   ============================================================ */
+
+/* Fijo a la izquierda y centrado verticalmente. */
+:host {
+	position: fixed;
+	left: clamp(0.75rem, 2vw, 1.75rem);
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 50;
+}
+
+.dots {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+	align-items: flex-start;
+}
+
+.dot-item {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.15rem 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+/* ---------- El punto ---------- */
+
+.dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	/* Umber Soil ya es sutil sobre Obsidian Warm: no hace falta
+	   bajar la opacidad (se vería casi invisible). */
+	background: var(--borderSubtle);
+	transition:
+		transform 0.2s ease,
+		background-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+/* Hover: se ilumina en ámbar y se expande ligeramente. */
+.dot-item:hover .dot {
+	transform: scale(1.5);
+	background: var(--accentAmber);
+}
+
+/* Sección activa: dorado con leve resplandor. */
+.dot-item.active .dot {
+	transform: scale(1.5);
+	background: var(--accentGold);
+	box-shadow: 0 0 10px rgba(245, 183, 0, 0.45);
+}
+
+/* ---------- La etiqueta (evita navegación misteriosa) ---------- */
+
+.dot-label {
+	margin-left: 0.15rem;
+	padding: 0.12rem 0.55rem;
+	border: 1px solid var(--borderSubtle);
+	border-radius: 999px;
+	background: var(--bgSurface);
+	color: var(--textSecondary);
+	font-size: 0.72rem;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateX(-6px);
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease;
+	pointer-events: none;
+}
+
+.dot-item:hover .dot-label,
+.dot-item.active .dot-label {
+	opacity: 1;
+	transform: none;
+}
+
+.dot-item.active .dot-label {
+	color: var(--accentGold);
+	font-weight: 600;
+}
+
+/* ---------- Accesibilidad ---------- */
+
+.dot-item:focus-visible {
+	outline: 2px solid var(--accentGold);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+/* ============================================================
+   RESPONSIVE: por debajo de 768px la barra se oculta para no
+   tapar el contenido. En esa franja navega <app-mobile-menu>.
+   ============================================================ */
+@media (max-width: 767px) {
+	:host {
+		display: none;
+	}
+}

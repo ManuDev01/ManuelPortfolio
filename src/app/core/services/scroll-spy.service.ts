@@ -1,52 +1,105 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, OnDestroy, signal } from '@angular/core';
 import type { SectionId } from '../models/portfolio.models';
 
 /**
  * ============================================================
  *  SCROLL-SPY SERVICE — detecta la sección visible
  * ============================================================
- *  Alimenta a <app-dot-navigation> y <app-mobile-menu> con la
- *  sección que está en pantalla, para encender su punto.
+ *  Alimenta a <app-dot-navigation> (y luego a <app-mobile-menu>)
+ *  con la sección que está en pantalla, para encender su punto.
  *
  *  POR QUÉ IntersectionObserver Y NO EVENTO scroll:
  *  - Escuchar `scroll` dispara callbacks en cada frame y
- *    obliga a leer layout (costoso, puede causar jank).
+ *    obliga a medir layout (costoso, puede causar jank).
  *  - IntersectionObserver lo hace el navegador de forma
  *    eficiente y solo notifica cuando algo entra/sale.
  *
- *  CONFIGURACIÓN CLAVE (la que pediste):
+ *  CONFIGURACIÓN CLAVE:
  *
  *      rootMargin: '-40% 0px -40% 0px'
  *
- *  Significa: "considera visible lo que esté dentro de una
- *  franja central del 20% de la pantalla" (margen superior
- *  -40% y inferior -40%). Así el punto se enciende justo
- *  cuando la sección cruza el CENTRO de la vista — ni
- *  antes ni después.
+ *  La "raíz" de observación deja de ser toda la ventana y
+ *  pasa a ser una franja central del 20% de la pantalla
+ *  (margen superior -40%, inferior -40%). Así el punto se
+ *  enciende justo cuando la sección cruza el CENTRO de la
+ *  vista — ni antes ni después.
  *
- *  USO:
- *  1. En el constructor (o ngAfterViewInit del componente que
- *     tenga los <section id="...">), crear un
- *     IntersectionObserver con ese rootMargin.
- *  2. Observar los 6 elementos por su id (hero, projects,
- *     stack, trajectory, about, contact).
- *  3. Al intersectar, escribir en la signal `active`.
- *  4. Los componentes de navegación leen `active()` en su
- *     template → Angular repinta solo el punto correcto.
+ *  DESempate: si dos secciones tocan la franja a la vez
+ *  (el límite entre una y otra), gana la que cubre más
+ *  proporción de su propio tamaño (intersectionRatio), y a
+ *  partes iguales, la que venga antes en el orden.
  *
- *  TODO:
- *  [ ] Implementar observe(elements) con el observer.
- *  [ ] Desconectar el observer en ngOnDestroy (limpieza).
- *  [ ] Ordenar por qué sección ocupa más pantalla si dos
- *      intersectan a la vez (desempate).
+ *  CICLO DE VIDA:
+ *  - observe(ids) → crea el observer y mira los elementos.
+ *  - stop()       → desconecta (lo llama DotNavigation al
+ *                   destruirse, y ngOnDestroy de seguridad).
  */
+
 @Injectable({ providedIn: 'root' })
-export class ScrollSpy {
-  /** Sección activa actualmente (la leen los menús). */
+export class ScrollSpy implements OnDestroy {
+  /** Sección activa actual: la leen los menús en su template. */
   readonly active = signal<SectionId>('hero');
 
-  // TODO: método observe(targets: HTMLElement[]): void
-  //       con IntersectionObserver({ rootMargin: '-40% 0px -40% 0px' })
+  private observer: IntersectionObserver | null = null;
 
-  // TODO: ngOnDestroy → this.observer?.disconnect()
+  /** Cuánto cubre cada sección la franja central (0 a 1). */
+  private readonly ratios = new Map<string, number>();
+
+  /** Orden de aparición en la página (para desempates). */
+  private order: SectionId[] = [];
+
+  /** Empieza a observar las secciones dadas (por sus ids). */
+  observe(ids: SectionId[]): void {
+    this.stop();
+    this.order = [...ids];
+    this.ratios.clear();
+    for (const id of ids) this.ratios.set(id, 0);
+
+    this.observer = new IntersectionObserver(
+      (entries) => this.onIntersect(entries),
+      {
+        rootMargin: '-40% 0px -40% 0px',
+        // Umbrales: queremos que notifique cuando la proporción
+        // visible cambie, no solo al entrar/salir.
+        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+      },
+    );
+
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) this.observer.observe(el);
+    }
+  }
+
+  /** Deja de observar (libera el observer). */
+  stop(): void {
+    this.observer?.disconnect();
+    this.observer = null;
+  }
+
+  ngOnDestroy(): void {
+    this.stop();
+  }
+
+  private onIntersect(entries: IntersectionObserverEntry[]): void {
+    for (const entry of entries) {
+      // Si no intersecta, intersectionRatio es 0.
+      this.ratios.set(entry.target.id, entry.intersectionRatio);
+    }
+
+    let bestId: SectionId | null = null;
+    let bestRatio = 0;
+
+    for (const id of this.order) {
+      const ratio = this.ratios.get(id) ?? 0;
+      if (ratio > bestRatio) {
+        bestRatio = ratio;
+        bestId = id;
+      }
+    }
+
+    // Si ninguna intersecta (huecos entre secciones), mantenemos
+    // la última conocida en vez de apagar los puntos.
+    if (bestId !== null) this.active.set(bestId);
+  }
 }
